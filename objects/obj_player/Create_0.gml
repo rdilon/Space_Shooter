@@ -2,12 +2,19 @@
 #region // Variaveis
 //velocidade
 vel=2;
+
 //timer para o tiro
 timer_tiro=0;
 //contagem de x frames para o proximo tiro
 espera_tiro = 10;
 //level do tiro
 level_tiro=1;
+
+//vida
+vidas = 3;
+
+//escudo
+escudos = 3;
 
 #endregion
 #region//Metodos
