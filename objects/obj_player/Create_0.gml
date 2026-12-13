@@ -18,6 +18,7 @@ escudos = 3;
 
 #endregion
 #region//Metodos
+
 controla_player = function()
 {
 	var _cima, _baixo, _esquerda, _direita, _atira
@@ -123,4 +124,41 @@ ganha_level_tiro = function()
 {
 	if(level_tiro < 3) level_tiro++;
 }
+
+
+desenha_icone = function(_icone = spr_gui_vida, _quantidade=1, _y = 20)
+{
+	//desenhando a vida e o escudo do player
+	
+	var _espaco = 0;	
+
+	//desenhando os icones 
+	//usa a função repeat para desenhar repetidas vezes o numero de vidas e escudos que quero
+
+	repeat(_quantidade)
+	{
+		draw_sprite_ext(_icone,0,30 + _espaco,_y,1,1,0,c_white,0.5);
+		_espaco+=30;
+	}
+	
+}
+//perdendo vida
+perde_vida = function()
+{
+	vidas--;
+	if(vidas<=0)
+	{
+		instance_destroy();
+	}
+}
+//usando o escudo
+usa_escudo = function()
+{
+	if(escudos>=1)
+	{
+		escudos--;
+		instance_create_layer(x,y,"escudo",obj_escudo);
+	}	
+}
+
 #endregion
