@@ -15,12 +15,19 @@ vidas = 3;
 
 //escudo
 escudos = 3;
+escudo_ativo = noone;
+
+//invencibilidade
+timer_invencivel = game_get_speed(gamespeed_fps);
+invencivel = 0;
+
 
 #endregion
 #region//Metodos
 
 controla_player = function()
 {
+		
 	var _cima, _baixo, _esquerda, _direita, _atira
 	
 	//definindo os controles do player
@@ -154,10 +161,11 @@ perde_vida = function()
 //usando o escudo
 usa_escudo = function()
 {
-	if(escudos>=1)
+	if(escudos>=1 && escudo_ativo=noone)
 	{
 		escudos--;
-		instance_create_layer(x,y,"escudo",obj_escudo);
+		escudo_ativo = instance_create_layer(x,y,"escudo",obj_escudo);
+		
 	}	
 }
 
