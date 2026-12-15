@@ -12,7 +12,7 @@ if(keyboard_check(vk_tab)) global.debug=!global.debug;
 //if(keyboard_check_pressed(ord("L"))) level_tiro--;
 
 //perdendo vida
-if(keyboard_check_pressed(vk_enter)) perde_vida();
+//if(keyboard_check_pressed(vk_enter)) perde_vida();
 
 // se clicar com o botao direito, eu uso o escudo
 if(mouse_check_button(mb_right)) usa_escudo();

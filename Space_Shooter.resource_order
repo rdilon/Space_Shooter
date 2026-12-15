@@ -36,8 +36,11 @@
   "ResourceOrderSettings":[
     {"name":"obj_criador","order":3,"path":"objects/obj_criador/obj_criador.yy",},
     {"name":"obj_escudo","order":5,"path":"objects/obj_escudo/obj_escudo.yy",},
+    {"name":"obj_explosao_inimigo","order":8,"path":"objects/obj_explosao_inimigo/obj_explosao_inimigo.yy",},
     {"name":"obj_explosao_tiro","order":4,"path":"objects/obj_explosao_tiro/obj_explosao_tiro.yy",},
+    {"name":"obj_inimigo_1","order":6,"path":"objects/obj_inimigo_1/obj_inimigo_1.yy",},
     {"name":"obj_power_up_tiro","order":2,"path":"objects/obj_power_up_tiro/obj_power_up_tiro.yy",},
+    {"name":"obj_tiro_inimigo_1","order":7,"path":"objects/obj_tiro_inimigo_1/obj_tiro_inimigo_1.yy",},
     {"name":"obj_tiro_player","order":1,"path":"objects/obj_tiro_player/obj_tiro_player.yy",},
     {"name":"rm_jogo","order":2,"path":"rooms/rm_jogo/rm_jogo.yy",},
     {"name":"rm_tutorial","order":1,"path":"rooms/rm_tutorial/rm_tutorial.yy",},

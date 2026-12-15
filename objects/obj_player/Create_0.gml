@@ -18,8 +18,9 @@ escudos = 3;
 escudo_ativo = noone;
 
 //invencibilidade
-timer_invencivel = game_get_speed(gamespeed_fps);
-invencivel = 0;
+//na maior parte do tempo não estou invencivel
+tempo_invencivel = game_get_speed(gamespeed_fps)*2;
+timer_invencivel = 0;
 
 
 #endregion
@@ -27,6 +28,8 @@ invencivel = 0;
 
 controla_player = function()
 {
+	//diminuindo o timer da invencibilidade
+	timer_invencivel--;	
 		
 	var _cima, _baixo, _esquerda, _direita, _atira
 	
@@ -95,7 +98,7 @@ controla_player = function()
 tiro_1 = function()
 {
 	//guardando o tiro na memoria para individualiza-lo
-	var _tiro_player = instance_create_layer(x,y,"tiro_player", obj_tiro_player);
+	var _tiro_player = instance_create_layer(x,y,"tiros", obj_tiro_player);
 	
 	//dando velocidade e direção para o tiro
 	_tiro_player.vspeed=-15;
@@ -105,9 +108,9 @@ tiro_1 = function()
 tiro_2 = function()
 {
 	//guardando o tiro na memoria para individualiza-lo
-	var _tiro_player = instance_create_layer(x-13,y,"tiro_player", obj_tiro_player);
+	var _tiro_player = instance_create_layer(x-13,y,"tiros", obj_tiro_player);
 	_tiro_player.vspeed=-12;
-	_tiro_player = instance_create_layer(x+13,y,"tiro_player", obj_tiro_player);
+	_tiro_player = instance_create_layer(x+13,y,"tiros", obj_tiro_player);
 	_tiro_player.vspeed=-12;
 	//dando velocidade e direção para o tiro
 	
@@ -115,24 +118,24 @@ tiro_2 = function()
 tiro_3 = function()
 {
 	//guardando o tiro na memoria para individualiza-lo
-	var _tiro_player = instance_create_layer(x,y,"tiro_player", obj_tiro_player);
+	var _tiro_player = instance_create_layer(x,y,"tiros", obj_tiro_player);
 	_tiro_player.vspeed=-10;
-	_tiro_player = instance_create_layer(x-13,y,"tiro_player", obj_tiro_player);
+	_tiro_player = instance_create_layer(x-13,y,"tiros", obj_tiro_player);
 	_tiro_player.vspeed=-10;
-	_tiro_player = instance_create_layer(x+13,y,"tiro_player", obj_tiro_player);
+	_tiro_player = instance_create_layer(x+13,y,"tiros", obj_tiro_player);
 	_tiro_player.vspeed=-10;
 	//dando velocidade e direção para o tiro
 	
 }
 
 
-//Metodo ganha level
+//Metodo ganha level para o tiro
 ganha_level_tiro = function()
 {
 	if(level_tiro < 3) level_tiro++;
 }
 
-
+//desenhando os icones de vida e escudo
 desenha_icone = function(_icone = spr_gui_vida, _quantidade=1, _y = 20)
 {
 	//desenhando a vida e o escudo do player
@@ -152,12 +155,47 @@ desenha_icone = function(_icone = spr_gui_vida, _quantidade=1, _y = 20)
 //perdendo vida
 perde_vida = function()
 {
-	vidas--;
-	if(vidas<=0)
+	//so perco vida se não estou invencivel
+	if(timer_invencivel > 0) return;
+	
+	if(vidas>1)
 	{
-		instance_destroy();
+		vidas--;
+		timer_invencivel = tempo_invencivel;
 	}
+	
+	else
+	{
+		instance_destroy();		
+	}
+	
 }
+
+//efeito_invencivel = function()
+//{
+//	if (timer_invencivel > 0)
+//	{
+//		image_alpha = 0.5;
+//		image_blend = c_gray;
+//	}
+//	else
+//	{
+//		image_alpha = 1;
+//		image_blend = c_white;		
+//	}
+	
+	
+//}
+
+//perde_vida = function()
+//{
+//	vidas--;
+//	if(vidas<=0)
+//	{
+//		instance_destroy();
+//	}
+//}
+
 //usando o escudo
 usa_escudo = function()
 {

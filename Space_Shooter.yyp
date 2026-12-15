@@ -67,9 +67,12 @@
   "resources":[
     {"id":{"name":"obj_criador","path":"objects/obj_criador/obj_criador.yy",},},
     {"id":{"name":"obj_escudo","path":"objects/obj_escudo/obj_escudo.yy",},},
+    {"id":{"name":"obj_explosao_inimigo","path":"objects/obj_explosao_inimigo/obj_explosao_inimigo.yy",},},
     {"id":{"name":"obj_explosao_tiro","path":"objects/obj_explosao_tiro/obj_explosao_tiro.yy",},},
+    {"id":{"name":"obj_inimigo_1","path":"objects/obj_inimigo_1/obj_inimigo_1.yy",},},
     {"id":{"name":"obj_player","path":"objects/obj_player/obj_player.yy",},},
     {"id":{"name":"obj_power_up_tiro","path":"objects/obj_power_up_tiro/obj_power_up_tiro.yy",},},
+    {"id":{"name":"obj_tiro_inimigo_1","path":"objects/obj_tiro_inimigo_1/obj_tiro_inimigo_1.yy",},},
     {"id":{"name":"obj_tiro_player","path":"objects/obj_tiro_player/obj_tiro_player.yy",},},
     {"id":{"name":"rm_inicio","path":"rooms/rm_inicio/rm_inicio.yy",},},
     {"id":{"name":"rm_jogo","path":"rooms/rm_jogo/rm_jogo.yy",},},
